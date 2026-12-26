@@ -19,6 +19,8 @@ export function RiderDashboard() {
   const [msg, setMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const coordRef = useRef({ lat, lng });
   coordRef.current = { lat, lng };
+  const activeOrdersRef = useRef<OrderResponse[]>([]);
+  activeOrdersRef.current = activeOrders;
 
   const loadData = async () => {
     try {
@@ -57,7 +59,7 @@ export function RiderDashboard() {
     sendPing();
     const id = setInterval(() => {
       // Gently drift toward active order drop-off if assigned
-      const active = activeOrders[0];
+      const active = activeOrdersRef.current[0];
       let nLat = coordRef.current.lat;
       let nLng = coordRef.current.lng;
       if (active) {

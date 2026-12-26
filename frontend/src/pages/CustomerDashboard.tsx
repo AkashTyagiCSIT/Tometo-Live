@@ -32,9 +32,13 @@ export function CustomerDashboard() {
     try {
       const [rests, myOrders] = await Promise.all([api.listRestaurants(), api.listOrders()]);
       setRestaurants(rests);
-      if (!restaurantId && rests.length > 0) setRestaurantId(String(rests[0].id));
+      if (rests.length > 0) {
+        setRestaurantId((prev) => prev || String(rests[0].id));
+      }
       setOrders(myOrders);
-      if (!selectedOrderId && myOrders.length > 0) setSelectedOrderId(myOrders[0].id);
+      if (myOrders.length > 0) {
+        setSelectedOrderId((prev) => prev ?? myOrders[0].id);
+      }
     } catch (e) {
       setMsg({ type: 'error', text: e instanceof ApiClientError ? e.message : 'Failed loading data' });
     }

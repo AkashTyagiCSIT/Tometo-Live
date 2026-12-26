@@ -8,9 +8,10 @@ export function useOrderTracking(orderId: number | null) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    setLatestEvent(null);
+    setConnected(false);
+    setError(null);
     if (!orderId) {
-      setLatestEvent(null);
-      setConnected(false);
       return;
     }
 
