@@ -2,6 +2,21 @@
 
 Event-driven, concurrency-safe food delivery backend inspired by Swiggy, Zomato, Uber Eats, and DoorDash — engineered for **50,000 orders/day**, **12,000+ GPS pings/min**, **zero double assignments**, **HMAC-verified payment webhooks**, **real-time SSE + WebSocket tracking**, and **grounded AI order support**.
 
+## Live Deployment
+
+- **Frontend Console (Vercel)**: https://tometo-live.vercel.app/
+- **Backend API (Render)**: https://tometo-live.onrender.com
+- **Swagger / OpenAPI Docs**: https://tometo-live.onrender.com/docs
+- **Health Check**: https://tometo-live.onrender.com/actuator/health
+- **Cloud Stack**: Render (Java 21 Docker) · Render PostgreSQL · Upstash Redis (TLS) · Aiven Apache Kafka (`SASL_SSL`) · Vercel (React + Vite)
+
+> **Note:** The backend runs on Render's Free tier and spins down after 15 minutes of inactivity — the first request after idle may take ~30–50s to wake up.
+
+Run the G2 load & concurrency simulator against the live deployment:
+```bash
+python simulator/simulate.py --base-url https://tometo-live.onrender.com --orders 50 --riders 30
+```
+
 ## Architecture
 
 - **Frontend**: React 18 + TypeScript + Vite (`frontend/`) — Customer Tracking + AI Support, Restaurant Kitchen Board, Rider Offer & 5s GPS Console, Admin Ops & Surge Monitor
